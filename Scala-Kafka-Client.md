@@ -1,0 +1,1 @@
+A minimal Scala wrapper around the Java client API, providing some helpers for convenient configuration the client and usage from Scala
