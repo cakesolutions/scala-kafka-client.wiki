@@ -1,0 +1,1 @@
+Provides an Asynchronous and non-blocking Kafka Consumer that can be convenient when developing applications with Akka. The KafkaConsumerActor has buffering capabilities to increase throughput as well as some helpers to provide easy configuration.
