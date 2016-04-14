@@ -1,0 +1,1 @@
+Supports integration testing of Kafka client code by providing helpers that can start an in-process Kafka and Zookeeper server.
