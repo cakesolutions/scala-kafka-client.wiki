@@ -1,6 +1,6 @@
 ## Scala Kafka Client
 
-A minimal Scala wrapper around the Java client API, providing some helpers for convenient configuration the client and usage from Scala
+A minimal Scala wrapper around the Java client API, providing some helpers for convenient configuration the client and usage from Scala.
 
 ### Producer
 The Java [KafkaProducer](https://kafka.apache.org/090/javadoc/index.html?org/apache/kafka/clients/producer/KafkaProducer.html) is typically setup by creating a Java Properties with required producer configuration.
