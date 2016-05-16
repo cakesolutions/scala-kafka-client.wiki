@@ -4,8 +4,15 @@ can be useful when developing [Reactive](http://www.reactivemanifesto.org/) appl
 
 ### Resolve
 
+Artifacts are published to bintray here: [Bintray Repo](https://bintray.com/cakesolutions/maven) 
+To resolve using sbt, add the following resolver to your build.sbt:
+
+    resolvers += Resolver.bintrayRepo("cakesolutions", "maven")
+
+And add the dependency:
+
     // Latest release:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.6.0"
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.7.0"
 
 ### Motivation
 This module provides a configurable KafkaConsumerActor which utilises Akka to provide an asynchronous and non-blocking Kafka consumer,

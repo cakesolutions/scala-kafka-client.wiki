@@ -2,6 +2,18 @@
 
 A minimal Scala wrapper around the Java client API, providing some helpers for convenient configuration the client and usage from Scala.
 
+### Resolve
+
+Artifacts are published to bintray here: [Bintray Repo](https://bintray.com/cakesolutions/maven) 
+To resolve using sbt, add the following resolver to your build.sbt:
+
+    resolvers += Resolver.bintrayRepo("cakesolutions", "maven")
+
+And add the dependency:
+
+    // Latest release:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.7.0"
+
 ### Producer
 The Java [KafkaProducer](https://kafka.apache.org/090/javadoc/index.html?org/apache/kafka/clients/producer/KafkaProducer.html) is typically setup by creating a Java Properties with required producer configuration.
 The Scala wrapper provides some convenience functions for creating the producer configuration either directly in code, via Typesafe config or a combination of both.
