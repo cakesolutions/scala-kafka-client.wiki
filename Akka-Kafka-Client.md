@@ -102,14 +102,19 @@ import cakesolutions.kafka.akka.ConsumerRecords
 class ReceiverActor extends Actor {
 
   // Extractor for ensuring type safe cast of records
-  val stringRecordsExt = ConsumerRecords.extractor[String, String]
+  val recordsExt = ConsumerRecords.extractor[Int, String]
 
   override def receive: Receive = {
     // Type safe cast of records to correct serialisation type
-    case stringRecordsExt(records) =>
+    case recordsExt(records) =>
       processRecords(records.pairs)
       sender() ! Confirm(r.offsets)
   }
+
+  // Process the whole batch of received records.
+  // The first value in the tuple is the optional key of a record.
+  // The second value in the tuple is the actual value from a record.
+  def processRecords(records: Seq[(Option[Int], String)]) = { ... }
 }
 ```
 
