@@ -1,4 +1,5 @@
 ## Scala Kafka Client - Akka Integration
+
 The scala-kafka-client-akka module provides an asynchronous and non-blocking Kafka Consumer built using Akka, that 
 can be useful when developing [Reactive](http://www.reactivemanifesto.org/) applications or when high throughput and scalability are required.
 
@@ -33,6 +34,7 @@ Kafka and dispatches to the client asynchronously on a separate thread (analogou
 - TODO Confirmation pattern (at least once)  - commit modes (redelivery) - caching
 
 ### Configuration
+
 To create a KafkaConsumerActor, the dependencies in the KafkaConsumerActor.props() function need to be satisfied.  This can be
 done with a Key and Value deserializer with all other consumer properties supplied in a Typesafe configuration.
 
@@ -63,7 +65,7 @@ val consumer = system.actorOf(
 
 An alternative approach is to provide KafkaConsumer.Conf and KafkaConsumerActor.Conf configuration case classes which can be created in the following ways:
 
-```
+```scala
 import scala.concurrent.duration._
 import cakesolutions.kafka.KafkaConsumer
 import cakesolutions.kafka.akka.KafkaConsumerActor
@@ -87,40 +89,43 @@ val consumer = system.actorOf(
 ```
 
 ### Receiver Actor
+
 In each of the above configuration examples it is assumed the Consumer Actor is created from the context of a parent actor,
 which is passed to the consumer via a reference to 'self'.  This is an ActorRef to which consumed messages will be delivered and
 should expect to receive `cakesolutions.kafka.akka.KafkaConsumerActor.Records[K,V]` containing a batch of
 [ConsumerRecords](https://kafka.apache.org/090/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) consumed from Kafka.
 
-```
-import cakesolutions.kafka.akka.KafkaConsumerActor.{Confirm, Records}
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor.Confirm
+import cakesolutions.kafka.akka.ConsumerRecords
 
 class ReceiverActor extends Actor {
 
-  override def receive:Receive = {
-    case r:Records[_, _] =>
-      
-      //Type safe cast of records to correct serialisation type
-      r.cast[String, String] match {
-        case Some(records) =>
-          processRecords(records.records)
-          sender() ! Confirm(r.offsets)
-        case None => log.warning("Received wrong Kafka records type!")
-      }
+  // Extractor for ensuring type safe cast of records
+  val stringRecordsExt = ConsumerRecords.extractor[String, String]
+
+  override def receive: Receive = {
+    // Type safe cast of records to correct serialisation type
+    case stringRecordsExt(records) =>
+      processRecords(records.pairs)
+      sender() ! Confirm(r.offsets)
   }
+}
 ```
 
 ### Message Exchange Patterns
+
 Once the KafkaConsumerActor is created with the required configuration, communication between the client/receiver actor and the consumer actor
 is naturally via Actor messages.
 
 #### Subscribe
 
-```
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor.Subscribe
+
 case class Subscribe(offsets: Option[Offsets] = None)
 
 consumer ! Subscribe()
-
 ```
 
 Sent to the Consumer Actor to initiate a subscription based on initial configuration.  Initial offets may be provided to seek from a known point in each Topic+Partition
@@ -134,19 +139,24 @@ Once the client has sent the consumer a Subscribe message, it can assume that th
 messages consumer will be delivered to the provided ActorRef callback.  Any failure to connect to Kafka or other exception
 will be propagated via the standard [Actor Supervision](http://doc.akka.io/docs/akka/2.4.2/general/supervision.html) mechanism.
 
-### Records[K, V]
+### ConsumerRecords[K, V]
 
-```
-case class Records(offsets: Offsets, records: ConsumerRecords[K, V])
+```scala
+import cakesolutions.kafka.akka.ConsumerRecords
+
+case class ConsumerRecords(offsets: Offsets, records: ConsumerRecords[K, V])
 ```
 
-The payload delivered to the client contains the offsets for the records sent and the `ConsumerRecords`,
-which contains a sequence of Records for each Topic Partition.  The `ConsumerRecords` can be iterated and read as described
-in the Kafka Client docs.  The Offsets can be used when confirming the message to commit the offsets to Kafka. 
+The payload delivered to the client contains the offsets for the records sent and the Java client's `ConsumerRecords`,
+which contains a sequence of Records for each Topic Partition.
+The `ConsumerRecords` can be iterated and read as described in the Kafka Client docs.
+The Offsets can be used when confirming the message to commit the offsets to Kafka.
 
 ### Confirm
 
-```
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor.Confirm
+
 case class Confirm(offsets: Offsets, commit: Boolean = false)
 
 consumer ! Confirm(offsets)
@@ -160,10 +170,12 @@ Actor's buffer, but no commit to Kafka is made.
 
 ### Unsubscribe
 
-```
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor.Unsubscribe
+
 case object Unsubscribe
 
 consumer ! Unsubscribe
 ```
 
-The Consumer Actor clears its state and disconnects from Kakfa.
+The Consumer Actor clears its state and disconnects from Kafka.
