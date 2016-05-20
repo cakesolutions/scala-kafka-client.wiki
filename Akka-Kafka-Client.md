@@ -92,7 +92,7 @@ val consumer = system.actorOf(
 
 In each of the above configuration examples it is assumed the Consumer Actor is created from the context of a parent actor,
 which is passed to the consumer via a reference to 'self'.  This is an ActorRef to which consumed messages will be delivered and
-should expect to receive `cakesolutions.kafka.akka.KafkaConsumerActor.Records[K,V]` containing a batch of
+should expect to receive `cakesolutions.kafka.akka.ConsumerRecords[K, V]` containing a batch of Java client's
 [ConsumerRecords](https://kafka.apache.org/090/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) consumed from Kafka.
 
 ```scala
