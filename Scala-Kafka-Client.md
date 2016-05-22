@@ -125,7 +125,7 @@ import cakesolutions.kafka.KafkaConsumer.Conf
 
 Conf(new StringDeserializer(), new StringDeserializer()
   bootstrapServers = "localhost:9092",
-  groupId: = "group",
+  groupId = "group",
   enableAutoCommit = true,
   autoCommitInterval = 1000,
   sessionTimeoutMs = 30000,
