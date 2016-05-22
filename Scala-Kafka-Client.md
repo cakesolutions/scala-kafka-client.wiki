@@ -21,12 +21,12 @@ The Scala wrapper provides some convenience functions for creating the producer 
 When delivering messages to the Java KafkaProducer via one of the `send()` methods, confirmation of successful message delivery is provided by resolving a `java.util.concurrent.Future` plus an option to provide a `org.apache.kafka.clients.producer.Callback`.
 The Scala KafkaProducer wrapper provides alternative methods of obtaining the delivery result via one of two methods:
 
-```
+```scala
 // Asynchronously send a record to a topic, providing a scala.concurrent.Future containing the result of the operation.
 def send(record: ProducerRecord[K, V]): Future[RecordMetadata]
 ```
 
-```
+```scala
 // Asynchronously send a record to a topic and invoke the provided function callback when the send has been acknowledged.
 def sendWithCallback(record: ProducerRecord[K, V])(callback: Try[RecordMetadata] => Unit): Unit
 ```
@@ -35,7 +35,7 @@ def sendWithCallback(record: ProducerRecord[K, V])(callback: Try[RecordMetadata]
 The `cakesolutions.kafka.KafkaProducer.Conf` case class models the configuration required for the KafkaProducer and can be constructed and passed to the
 `cakesolutions.kafka.KafkaProducer` factory method to produce a configured ```KafkaProducer```.  Key and Value Serializers are also required as documented in the Kafka client docs.
 
-```
+```scala
 import cakesolutions.kafka.KafkaProducer
 import cakesolutions.kafka.KafkaProducer.Conf
 
@@ -47,7 +47,7 @@ val producer = KafkaProducer(
 
 The Conf configuration class provides additional properties with defaults:
 
-```
+```scala
 import cakesolutions.kafka.KafkaProducer.Conf
 
 Conf(new StringSerializer(), new StringSerializer()
@@ -69,7 +69,8 @@ application.conf:
 {
    bootstrap.servers = "localhost:9092"
 }
-
+```
+```scala
 import cakesolutions.kafka.KafkaProducer
 import cakesolutions.kafka.KafkaProducer.Conf
 
@@ -84,7 +85,7 @@ val producer = KafkaProducer(
 #### Additional Config Options
 A combination of static properties and Typesafe config properties is also an option.  The Typesafe config properties will override Conf parameters:
 
-```
+```scala
 import cakesolutions.kafka.KafkaProducer
 import cakesolutions.kafka.KafkaProducer.Conf
 
@@ -107,7 +108,7 @@ The `cakesolutions.kafka.KafkaConsumer.Conf` case class models the configuration
 `cakesolutions.kafka.KafkaConsumer` factory method to produce a configured [KafkaConsumer](https://kafka.apache.org/090/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
 Key and Value Deserialisers are also required as documented in the Kafka client docs.
 
-```
+```scala
 import cakesolutions.kafka.KafkaConsumer
 import cakesolutions.kafka.KafkaConsumer.Conf
 
@@ -119,7 +120,7 @@ val consumer = KafkaConsumer(
 
 The Conf configuration class provides additional properties with defaults:
 
-```
+```scala
 import cakesolutions.kafka.KafkaConsumer.Conf
 
 Conf(new StringDeserializer(), new StringDeserializer()
@@ -142,7 +143,8 @@ application.conf:
 {
    bootstrap.servers = "localhost:9092"
 }
-
+```
+```scala
 import cakesolutions.kafka.KafkaConsumer
 import cakesolutions.kafka.KafkaConsumer.Conf
 
@@ -157,7 +159,7 @@ val consumer = KafkaConsumer(
 #### Additional Config Options
 A combination of static properties and Typesafe config properties is also an option.  The Typesafe config properties will override Conf parameters:
 
-```
+```scala
 import cakesolutions.kafka.KafkaConsumer
 import cakesolutions.kafka.KafkaConsumer.Conf
 

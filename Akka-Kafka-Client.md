@@ -53,7 +53,8 @@ done with a Key and Value deserializer with all other consumer properties suppli
     unconfirmed.timeout = 3000 milliseconds
     buffer.size = 8
 }
-
+```
+```scala
 import cakesolutions.kafka.akka.KafkaConsumerActor
 
 val consumer = system.actorOf(
