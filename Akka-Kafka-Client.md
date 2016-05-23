@@ -1,5 +1,3 @@
-## Scala Kafka Client - Akka Integration
-
 The scala-kafka-client-akka module provides configurable Akka Actor components to support asynchronous and non blocking streaming of data
 to and from an Apache Kafka cluster.  The primary components provided are the `net.cakesolutions.akka.KafkaConsumerActor`
  and the `net.cakesolutions.akka.KafkaProducerActor` that can be easily created and integrated into a Akka based application.

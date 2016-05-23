@@ -1,5 +1,3 @@
-### Message Exchange Patterns
-
 Once the KafkaConsumerActor is created with the required configuration, communication between the client/receiver actor and the consumer actor
 is naturally via Actor messages.
 
