@@ -1,4 +1,4 @@
-### Configuration
+## Akka Consumer Actor Configuration
 
 To create a KafkaConsumerActor, the dependencies in the KafkaConsumerActor.props() function need to be satisfied.  This can be
 done with a Key and Value deserializer with all other consumer properties supplied in a Typesafe configuration.
@@ -27,7 +27,7 @@ val consumer = system.actorOf(
 )
 ```
 
-#### KafkaConsumer.Conf and KafkaConsumerActor.Conf
+### KafkaConsumer.Conf and KafkaConsumerActor.Conf
 
 An alternative approach is to provide KafkaConsumer.Conf and KafkaConsumerActor.Conf configuration case classes which can be created in the following ways:
 
