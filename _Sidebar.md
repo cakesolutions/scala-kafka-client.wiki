@@ -1,5 +1,5 @@
 * [[Scala Kafka Client]]
-* [Akka Integration](Akka Kafka Client)
-  * [Consumer Configuration](Akka Consumer Actor Configuration)
-  * [Message Exchange Patterns](Akka MEP)
+* [Akka Integration](Akka Integration)
+  * [Consumer Configuration](Akka ConsumerActor Configuration)
+  * [Message Exchange Patterns](Message Exchange Patterns)
 * [[Testkit]]
