@@ -12,7 +12,7 @@ consumer ! Subscribe()
 ```
 
 Sent to the Consumer Actor to initiate a subscription based on initial configuration.  Initial offets may be provided to seek from a known point in each Topic+Partition
-that consumer is subscribed to.  This allows the client to self manage commit offsets as described [here](https://kafka.apache.org/090/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
+that consumer is subscribed to.  This allows the client to self manage commit offsets as described [here](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
 in section "Manual Offset Control".
 
 If no offsets are provided (i.e. Subscribe()), the consumer will seek (for each topic/partition) to the last committed offset as

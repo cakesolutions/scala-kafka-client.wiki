@@ -10,10 +10,10 @@ To resolve using sbt, add the following resolver to your build.sbt:
 And add the dependency:
 
     // Latest release:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.7.0"
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.8.0"
 
 ### Producer
-The Java [KafkaProducer](https://kafka.apache.org/090/javadoc/index.html?org/apache/kafka/clients/producer/KafkaProducer.html) is typically setup by creating a Java Properties with required producer configuration.
+The Java [KafkaProducer](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/producer/KafkaProducer.html) is typically setup by creating a Java Properties with required producer configuration.
 The Scala wrapper provides some convenience functions for creating the producer configuration either directly in code, via Typesafe config or a combination of both.
 
 When delivering messages to the Java KafkaProducer via one of the `send()` methods, confirmation of successful message delivery is provided by resolving a `java.util.concurrent.Future` plus an option to provide a `org.apache.kafka.clients.producer.Callback`.
@@ -98,12 +98,12 @@ val producer = KafkaProducer(
 ```
 
 ### Consumer
-The [KafkaConsumer](https://kafka.apache.org/090/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html) is typically setup by creating a Java Properties with required consumer configuration.
+The [KafkaConsumer](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html) is typically setup by creating a Java Properties with required consumer configuration.
 The Scala wrapper provides some convenience functions for creating the consumer configuration either directly in code, via Typesafe config or a combination of both.
 
 #### Direct Configuration
 The `cakesolutions.kafka.KafkaConsumer.Conf` case class models the configuration required for the KafkaConsumer and can be constructed and passed to the
-`cakesolutions.kafka.KafkaConsumer` factory method to produce a configured [KafkaConsumer](https://kafka.apache.org/090/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
+`cakesolutions.kafka.KafkaConsumer` factory method to produce a configured [KafkaConsumer](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
 Key and Value Deserialisers are also required as documented in the Kafka client docs.
 
 ```scala
@@ -128,6 +128,7 @@ Conf(new StringDeserializer(), new StringDeserializer()
   autoCommitInterval = 1000,
   sessionTimeoutMs = 30000,
   maxPartitionFetchBytes: String = "262144",
+  maxPollRecords: Int = Integer.MAX_VALUE,
   autoOffsetReset: OffsetResetStrategy = OffsetResetStrategy.LATEST
 )
 ```
