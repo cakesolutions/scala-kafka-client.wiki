@@ -72,7 +72,7 @@ class ReceiverActor extends Actor {
     // Type safe cast of records to correct serialisation type
     case recordsExt(records) =>
       processRecords(records.pairs)
-      sender() ! Confirm(r.offsets)
+      sender() ! Confirm(records.offsets)
   }
 
   // Process the whole batch of received records.
