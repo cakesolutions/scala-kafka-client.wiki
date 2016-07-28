@@ -5,6 +5,6 @@
   
 * [Akka Integration (0.7.0 - 0.8.x)](Akka Integration0708)
   * [Consumer Configuration](KafkaConsumerActor Configuration-0.7.0 to 0.8.x)
-  * [Message Exchange Patterns](Message Exchange Patterns)
+  * [Message Exchange Patterns](Message Exchange Patterns-0.7.0 to 0.8.x)
   
 * [[Testkit]]
