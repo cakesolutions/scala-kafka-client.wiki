@@ -9,5 +9,8 @@ To resolve using sbt, add the following resolver to your build.sbt:
 
 And add the dependency:
 
-    // Latest release:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-testkit" % "0.8.0"
+    // Latest release for Kafka 0.9.0.1:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-testkit" % "0.10.0.0"
+    
+    // Latest release for Kafka 0.10.0.0:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-testkit" % "0.10.0.0"

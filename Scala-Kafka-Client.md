@@ -9,8 +9,11 @@ To resolve using sbt, add the following resolver to your build.sbt:
 
 And add the dependency:
 
-    // Latest release:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.8.0"
+    // Latest release for Kafka 0.9.0.1:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.9.0.0"
+    
+    // Latest release for Kafka 0.10.0.0:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.10.0.0"
 
 ### Producer
 The Java [KafkaProducer](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/producer/KafkaProducer.html) is typically setup by creating a Java Properties with required producer configuration.
@@ -128,7 +131,10 @@ Conf(new StringDeserializer(), new StringDeserializer()
   autoCommitInterval = 1000,
   sessionTimeoutMs = 30000,
   maxPartitionFetchBytes: String = "262144",
+  
+  // 0.10.x series only:
   maxPollRecords: Int = Integer.MAX_VALUE,
+  
   autoOffsetReset: OffsetResetStrategy = OffsetResetStrategy.LATEST
 )
 ```

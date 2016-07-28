@@ -11,8 +11,11 @@ To resolve using sbt, add the following resolver to your build.sbt:
 
 And add the dependency:
 
-    // Latest release:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.8.0"
+    // Latest release for Kafka 0.9.0.1:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.9.0.0-RC1"
+    
+    // Latest release for Kafka 0.10.0.0:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.10.0.0-RC1"
 
 ### Motivation
 [Apache Kafka](http://kafka.apache.org/) is a real-time, fault tolerant and highly scalable message broker/ commit log.  Huge volumes of data can be streamed
