@@ -1,0 +1,120 @@
+Once the KafkaConsumerActor is created with the required configuration, communication between the client/receiver actor and the consumer actor
+is naturally via Actor messages.
+
+### Subscribe
+
+A Subscribe message is sent to the ConsumerActor to initiate a topic subscription in a specific subscription mode.  The subscription modes
+are roughly modelled as:
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor.Subscribe._
+
+// Subscribe to the provided topics with Auto Partition Assignment
+case class AutoPartition(topics: Iterable[String])
+
+// Subscribe to the provided set of Topic and Partitions in Manual Partition mode
+case class ManualPartition(topicPartitions: Iterable[TopicPartition])
+
+// Subscribe to the provided set of Topic and Partitions in Manual Partition mode, and seek from the provided topic/ partition offsets.
+case class ManualOffset(offsets: Offsets)
+```
+
+#### Auto Partition Subscription
+A common use case is to subscribe in Auto Partition Assignment mode to a given set of topics:
+
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor._
+
+// Send the initiating subscription to the consumer actor
+consumer ! Subscribe.AutoPartition(Seq("topic1"))
+```
+
+In this mode, a number of separate clients subscribe to the topic, potentially on different physical nodes with a common group-id.
+Kafka assigns a share of partitions to each member of the group and each partitions is consumed in parallel.
+It can be expected that partition assignments change as member join and leave the group in the rebalance process.  Usually there is an 
+opportunity for the client to commit in-flight messages before the rebalancing occurs.
+
+#### Manual Partition Subscription
+
+The Auto partition assignment mechanism is not always required.  It is reasonable to have a single consumer to a single partitioned topic, which
+despite not being parallelisable, does provide an order guarantee in the processing of the topic.  The throughput of this single consumer is already
+ considerably rapid with Kafka, that this mode can often be considered as a primary consumption pattern.
+ 
+An additional topology when using a multi partition topic, involves a group of nodes cooperating to subscribe to a fixed partition of the topic.  It
+then becomes the responsibility of the client environment to ensure that a consumer process exists for each partition. 
+  
+This subscription mode assumes that processed messages will be committed to Kafka i.e. confirmed with a commit flag of true.  Resubscriptions will 
+consume from the last commit point. 
+
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor._
+import org.apache.kafka.common.TopicPartition
+
+consumer ! ManualPartition(Seq(new TopicPartition("Topic1", 0)))
+
+```
+
+#### Manual Offset Subscription
+
+This allows the client to self manage commit offsets as described [here](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
+in section "Manual Offset Control".
+
+An initial subscription will usually be done first with ManualPartition, but subsequent resubscriptions will provide the required
+ topic/partitions, as well offset positions indicating the initial seek point.  Responsibility for persisting the commit points and
+ seeking to them is moved to the client. 
+
+
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor._
+
+// offsets represents a set of topic/partitions and offset positions. 
+consumer ! ManualOffset(offset)
+
+```
+
+Once the client has sent the consumer a Subscribe message, it can assume that the subscription will be made and any
+messages consumer will be delivered to the provided ActorRef callback.  By default, in typical exception scenarios, such 
+ a connection loss with Kafka, the consumer will always attempt to retry until its resolved.  For any unrecoverable errors, 
+ a fatal exception propagates to the supervisor actor.
+
+### Confirm
+
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor.Confirm
+
+case class Confirm(offsets: Offsets, commit: Boolean = false)
+```
+
+```scala
+consumer ! Confirm(offsets)
+```
+
+For each set of records received by the client, a corresponding `Confirm(offsets)` message should be sent back to the consumer
+to acknowledge the message.  If the message is not confirmed within ("unconfirmed.timeout") it is redelivered (by default).
+
+If commit is provided as true, they offsets are committed to Kafka.  If commit is false, the records are removed from the Consumer
+Actor's buffer, but no commit to Kafka is made.
+
+### ConsumerRecords[K, V]
+
+```scala
+import cakesolutions.kafka.akka.ConsumerRecords
+
+case class ConsumerRecords(offsets: Offsets, records: ConsumerRecords[K, V])
+```
+
+The payload delivered to the client contains the offsets for the records sent and the Java client's `ConsumerRecords`,
+which contains a sequence of Records for each Topic Partition.
+The `ConsumerRecords` can be iterated and read as described in the Kafka Client docs.
+The Offsets can be used when confirming the message to commit the offsets to Kafka.
+
+### Unsubscribe
+
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor.Unsubscribe
+
+case object Unsubscribe
+
+consumer ! Unsubscribe
+```
+
+The Consumer Actor clears its state and disconnects from Kafka.
