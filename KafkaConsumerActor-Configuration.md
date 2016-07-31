@@ -8,14 +8,18 @@ import cakesolutions.kafka.akka.KafkaConsumerActor
 
 // Configuration for the KafkaConsumer
 val consumerConf = KafkaConsumer.Conf(
-    new StringDeserializer,
-    new StringDeserializer,
-    bootstrapServers = "localhost:9092",
-    groupId = "group",
-    enableAutoCommit = false)
+  keyDeserializer = new StringDeserializer,
+  valueDeserializer = new StringDeserializer,
+  bootstrapServers = "localhost:9092",
+  groupId = "group",
+  enableAutoCommit = false
+)
 
 // Configuration specific to the Async Consumer Actor
-val actorConf = KafkaConsumerActor.Conf(1.seconds, 3.seconds)
+val actorConf = KafkaConsumerActor.Conf(
+  scheduleInterval = 1.seconds,   // scheduling interval for Kafka polling when consumer is inactive
+  unconfirmedTimeout = 3.seconds  // duration for how long to wait for a confirmation before redelivery
+)
 
 // Create the Actor
 val consumer = system.actorOf(
@@ -39,7 +43,7 @@ it must be increased.
 
 ### Typesafe Configuration
 
-An alternative approach is to provide a Key and Value deserializer with all other consumer properties supplied in a Typesafe configuration: 
+An alternative approach is to provide a Key and Value deserializer with all of the other consumer properties supplied in a Typesafe configuration: 
 
 ```
 //application.conf
@@ -72,8 +76,8 @@ val consumer = system.actorOf(
 ### Receiver Actor
 
 In each of the above configuration examples it is assumed the Consumer Actor is created from the context of a parent actor,
-which passes to the consumer a reicerActor ActorRef.  This is an ActorRef to which consumed messages will be delivered, the target
- Actor should expect to receive `cakesolutions.kafka.akka.ConsumerRecords[K, V]` containing a batch of Java client's
+which passes to the consumer a `receiverActor` ActorRef.  This is an ActorRef to which consumed messages will be delivered. The target
+ actor should expect to receive `cakesolutions.kafka.akka.ConsumerRecords[K, V]` containing a batch of Java client's
 [ConsumerRecords](https://kafka.apache.org/0100/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) consumed from Kafka.
 
 ```scala
