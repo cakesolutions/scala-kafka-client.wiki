@@ -21,12 +21,12 @@ And add the dependency:
 [Apache Kafka](http://kafka.apache.org/) is a real-time, fault tolerant and highly scalable message broker/ commit log.  Huge volumes of data can be streamed
 through a Kafka Cluster, which can provide HA and delivery guarantees.
 [Akka](akka.io) is an Open Source toolkit written in Scala for building highly concurrent, distributed and message driven applications.
-In combination, these two technologies provides an excellent platform to build custom high-throughput and scalable data pipelines. They also forms a key
+In combination, these two technologies provides an excellent platform for building custom high-throughput and scalable data pipelines. They also form a key
 part of the hugely popular [SMACK Stack](http://datastrophic.io/data-processing-platforms-architectures-with-spark-mesos-akka-cassandra-and-kafka/).
 
 This module provides Akka Actor components that simplify the integration of these technologies using the Apache Kafka Java client under the hood.
 
-The Java driver can be used directly, although he basic KafkaConsumer provided by the Kafka Java client is not thread safe and must be driven by a client poll thread,
+The Java driver can be used directly, although the basic KafkaConsumer provided by the Kafka Java client is not thread safe and must be driven by a client poll thread,
 typically from a blocking style poll loop.  While this type of approach may be adequate for many applications, there are
 some clear drawbacks:
  
