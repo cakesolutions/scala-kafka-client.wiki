@@ -12,8 +12,8 @@ And add the dependency:
     // Latest release for Kafka 0.9.0.1:
     libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.9.0.0"
     
-    // Latest release for Kafka 0.10.0.0:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.10.0.0"
+    // Latest release for Kafka 0.10.1.0:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client" % "0.10.1.0"
 
 ### Producer
 The Java [KafkaProducer](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/producer/KafkaProducer.html) is typically setup by creating a Java Properties with required producer configuration.
