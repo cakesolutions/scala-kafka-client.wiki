@@ -32,18 +32,22 @@ val consumer = system.actorOf(
 
 #### Schedule Interval
 The schedule interval is the delay before Akka will dispatch a new poll() request when its not busy.  Providing a margin of schedule interval
-  delay significantly reduces demand on the thread dispatcher but introduces a slight latency.
+  delay significantly reduces demand on the thread dispatcher but introduces a slight latency.  The default of 1 second provides a reasonable compromise, although '500 millis'
+  is acceptable if we to minimize latency as much as possible.
+  
    ```schedule.interval = 1 second```
    
 #### Unconfirmed Timeout
-The consumer actor dispatches messages asynchronously and expects a confirmation.  If the confirmation is not received within the Unconfirmed Timeout, 
-it assumes the message was lost and redelivers it.  This is an at-least-once acknowledgement pattern.  If message processing might take this long,
-it must be increased.
+The consumer actor dispatches messages asynchronously to a downstream user component and expects a confirmation.  If the confirmation is not received within this unconfirmed timeout, 
+it assumes the message was lost and redelivers it.  This is an at-least-once acknowledgement pattern.  If message processing might take longer than this time, it must be increased.
+
    ```unconfirmed.timeout = 3 seconds```
+   
+It is possible to disable redeliveries by specifying an unconfirmed timeout of 0.
 
 ### Typesafe Configuration
 
-An alternative approach is to provide a Key and Value deserializer with all of the other consumer properties supplied in a Typesafe configuration: 
+An alternative configuration approach is to provide a Key and Value deserializer with all of the other consumer properties supplied in a Typesafe configuration file: 
 
 ```
 //application.conf
@@ -76,8 +80,8 @@ val consumer = system.actorOf(
 ### Receiver Actor
 
 In each of the above configuration examples it is assumed the Consumer Actor is created from the context of a parent actor,
-which passes to the consumer a `receiverActor` ActorRef.  This is an ActorRef to which consumed messages will be delivered. The target
- actor should expect to receive `cakesolutions.kafka.akka.ConsumerRecords[K, V]` containing a batch of Java client's
+which passes to the consumer a `receiverActor` ActorRef.  This is an ActorRef to which consumed messages will be delivered.  The user is expected to implement this
+receiver Actor and provide their own processing logic. This receiver actor should expect to receive a delivery of `cakesolutions.kafka.akka.ConsumerRecords[K, V]` containing a batch of Java client's
 [ConsumerRecords](https://kafka.apache.org/0100/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) consumed from Kafka.
 
 ```scala
@@ -114,3 +118,5 @@ class ReceiverActor extends Actor {
   def processRecords(records: org.apache.kafka.clients.consumer.ConsumerRecords[String, String]) = { ... }
 }
 ```
+
+The interaction between the KafkaConsumerActor and the users custom receiver Actor is described in the next section: [Message Exchange Patterns](Message Exchange Patterns)

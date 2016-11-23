@@ -1,10 +1,12 @@
-Once the KafkaConsumerActor is created with the required configuration, communication between the client/receiver actor and the consumer actor
-is naturally via Actor messages.
+Once the KafkaConsumerActor is created with the required configuration as described in [Consumer Configuration](KafkaConsumerActor Configuration),
+communication between the client/receiver actor and the consumer actor is via Actor messaging.
 
 ### Subscribe
 
-A Subscribe message is sent to the ConsumerActor to initiate a topic subscription in a specific subscription mode.  The subscription modes
+The first step required after configuration of the KafkaConsumerActor is to initiate a Subscription.  
+A Subscribe message is sent to the ConsumerActor to initiate a Kafka topic subscription in a specific subscription mode.  The subscription modes
 are roughly modelled as:
+
 ```scala
 import cakesolutions.kafka.akka.KafkaConsumerActor.Subscribe._
 
@@ -35,7 +37,7 @@ opportunity for the client to commit in-flight messages before the rebalancing o
 
 #### Manual Partition Subscription
 
-The Auto partition assignment mechanism is not always required.  It is reasonable to have a single consumer to a single partitioned topic, which
+The Auto partition assignment mechanism is not always required.  It is reasonable to have a single consumer to a single partition topic, which
 despite not being parallelisable, does provide an order guarantee in the processing of the topic.  The throughput of this single consumer is already
  considerably rapid with Kafka, that this mode can often be considered as a primary consumption pattern.
  
@@ -73,7 +75,7 @@ consumer ! ManualOffset(offset)
 
 Once the client has sent the consumer a Subscribe message, it can assume that the subscription will be made and any
 messages consumer will be delivered to the provided ActorRef callback.  By default, in typical exception scenarios, such 
- a connection loss with Kafka, the consumer will always attempt to retry until its resolved.  For any unrecoverable errors, 
+ as a connection loss with Kafka, the consumer will always attempt to retry until its resolved.  For any unrecoverable errors, 
  a fatal exception propagates to the supervisor actor.
 
 ### Confirm
@@ -89,7 +91,11 @@ consumer ! Confirm(offsets)
 ```
 
 For each set of records received by the client, a corresponding `Confirm(offsets)` message should be sent back to the consumer
-to acknowledge the message.  If the message is not confirmed within ("unconfirmed.timeout") it is redelivered (by default).
+to acknowledge the message once the received has concluded processing.  If the client is subsequently delivering the messages downstream
+to another Kafka topic or storing in a database for example, to ensure a complete end to end at-least-once delivery pipeline, the commit should
+happen once the messages are confirmed to the downstream system.
+
+If the message is not confirmed within ("unconfirmed.timeout") it is redelivered (by default).
 
 If commit is provided as true, they offsets are committed to Kafka.  If commit is false, the records are removed from the Consumer
 Actor's buffer, but no commit to Kafka is made.
