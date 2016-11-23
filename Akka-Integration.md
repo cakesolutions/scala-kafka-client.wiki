@@ -43,4 +43,4 @@ Other approaches to building streaming applications with Kafka also include:
  1. [Reactive Kafka](https://github.com/akka/reactive-kafka) - A Reactive Streams API maintained by the Akka core team to stream data using Scala or Java.
  2. [Kafka Streams](http://www.confluent.io/blog/introducing-kafka-streams-stream-processing-made-simple) - A Java based stream processing library.
  
- See [Consumer Configuration](KafkaConsumerActor Configuration) for a description of how to configure a KafkaConsumerActor.
+See [Consumer Configuration](KafkaConsumerActor Configuration) for a description of how to configure a KafkaConsumerActor.
