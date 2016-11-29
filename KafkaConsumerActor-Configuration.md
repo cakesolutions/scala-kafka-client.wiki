@@ -82,7 +82,7 @@ val consumer = system.actorOf(
 In each of the above configuration examples it is assumed the Consumer Actor is created from the context of a parent actor,
 which passes to the consumer a `receiverActor` ActorRef.  This is an ActorRef to which consumed messages will be delivered.  The user is expected to implement this
 receiver Actor and provide their own processing logic. This receiver actor should expect to receive a delivery of `cakesolutions.kafka.akka.ConsumerRecords[K, V]` containing a batch of Java client's
-[ConsumerRecords](https://kafka.apache.org/0100/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) consumed from Kafka.
+[ConsumerRecords](https://kafka.apache.org/0101/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) consumed from Kafka.
 
 ```scala
 import cakesolutions.kafka.akka.KafkaConsumerActor.Confirm

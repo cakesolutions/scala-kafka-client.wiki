@@ -43,7 +43,7 @@ opportunity for the client to commit in-flight messages before the rebalancing o
 ### Auto Partition with Manual Offset Subscription
 This mode also utilises the Auto Partition Assignment mode, but allows the client to manage their own offset positions for each Topic+Partition.  This subscription mode is typically used when performing some parallel stateful computation and storing the offset
 position along with the state in some kind of persistent store.  This allows for exactly-once state manipulation against
-an at-least-once delivery stream.  This approach is discussed here: [Kafka Consumer API](https://kafka.apache.org/0101/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) in section "Manual Offset Control"..
+an at-least-once delivery stream.  This approach is discussed here: [Kafka Consumer API](https://kafka.apache.org/0101/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) in section "Manual Offset Control".
 
 
 ```scala
