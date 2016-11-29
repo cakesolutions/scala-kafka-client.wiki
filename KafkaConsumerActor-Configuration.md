@@ -18,7 +18,8 @@ val consumerConf = KafkaConsumer.Conf(
 // Configuration specific to the Async Consumer Actor
 val actorConf = KafkaConsumerActor.Conf(
   scheduleInterval = 1.seconds,   // scheduling interval for Kafka polling when consumer is inactive
-  unconfirmedTimeout = 3.seconds  // duration for how long to wait for a confirmation before redelivery
+  unconfirmedTimeout = 3.seconds, // duration for how long to wait for a confirmation before redelivery
+  maxRedeliveries = 3             // maximum number of times a unconfirmed message will be redelivered
 )
 
 // Create the Actor
@@ -61,6 +62,7 @@ An alternative configuration approach is to provide a Key and Value deserializer
     // KafkaConsumerActor config
     schedule.interval = 1 second
     unconfirmed.timeout = 3 seconds
+    max.redeliveries= 3
 }
 ```
 

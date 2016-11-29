@@ -135,6 +135,16 @@ If the message is not confirmed within ("unconfirmed.timeout") it is redelivered
 If commit is provided as true, they offsets are committed to Kafka.  If commit is false, the records are removed from the Consumer
 Actor's buffer, but no commit to Kafka is made.
 
+### BackingOff
+
+Is sent to the client when the max.redelivery count is exceeded i.e. the client has failed to confirm delivery of a message and it has been redelivered the maximum number of times.  No further progress can be made, and the client must either confirm the message or restart the KafkaConsumerActor.
+
+```scala
+import cakesolutions.kafka.akka.BackingOff
+
+case class BackingOff(redeliveryCount: Int)
+```
+
 ### ConsumerRecords[K, V]
 
 ```scala
