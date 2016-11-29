@@ -41,13 +41,30 @@ It can be expected that partition assignments change as member join and leave th
 opportunity for the client to commit in-flight messages before the rebalancing occurs.
 
 ### Auto Partition with Manual Offset Subscription
-Subscribe to topics in auto assigned partition mode with client managed offset commit positions for each partition.
-This subscription mode is typically used when performing some parallel stateful computation and storing the offset
+This mode also utilises the Auto Partition Assignment mode, but allows the client to manage their own offset positions for each Topic+Partition.  This subscription mode is typically used when performing some parallel stateful computation and storing the offset
 position along with the state in some kind of persistent store.  This allows for exactly-once state manipulation against
-an at-least-once delivery stream.
+an at-least-once delivery stream.  This approach is discussed here: [Kafka Consumer API](https://kafka.apache.org/0101/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) in section "Manual Offset Control"..
+
+
+```scala
+import cakesolutions.kafka.akka.KafkaConsumerActor._
+
+// Send the initiating subscription to the consumer actor
+consumer ! Subscribe.AutoPartitionWithManualOffset(List("topic1"), assignedListener, revokedListener)
+
+// Client provided callback
+def assignedListener(tps: List[TopicPartition]): Offsets = {
+  ...
+}
+
+// Client provided callback
+def revokedListener(tps: List[TopicPartition]): Unit = {
+  ...
+}
+```
 
 The client should provide callbacks to receive notifications of when partitions have been assigned or revoked.  When
-a partition has been assigned, the client should lookup the latest offsets for the given partitions from its store, and supply
+a partition has been assigned, the client should lookup the latest offsets for the given partitions from its persistent store, and return
 those.  The KafkaConsumerActor will seek to the specified positions.
 
 The client should ensure that received records are confirmed with 'commit = false' to ensure consumed records are
@@ -73,9 +90,9 @@ consumer ! ManualPartition(Seq(new TopicPartition("Topic1", 0)))
 
 ```
 
-#### Manual Offset Subscription
+### Manual Offset Subscription
 
-This allows the client to self manage commit offsets as described [here](https://kafka.apache.org/0100/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
+This allows the client to self manage commit offsets as described [Kafka Consumer API](https://kafka.apache.org/0101/javadoc/index.html?org/apache/kafka/clients/consumer/KafkaConsumer.html)
 in section "Manual Offset Control".
 
 An initial subscription will usually be done first with ManualPartition, but subsequent resubscriptions will provide the required
