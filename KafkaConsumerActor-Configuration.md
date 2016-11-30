@@ -46,6 +46,10 @@ it assumes the message was lost and redelivers it.  This is an at-least-once ack
    
 It is possible to disable redeliveries by specifying an unconfirmed timeout of 0.
 
+#### Max Redeliveries
+Specifies the maximum number of times a unconfirmed message will be redelivered to an unresponsive client.  This is to prevent overwhelming a client
+with redeliveries if it is unable to progress.  If a client continues to fail to confirm a delivery beyond the max redeliveries, a (BackingOff)[https://github.com/cakesolutions/scala-kafka-client/wiki/Message%20Exchange%20Patterns#backingoff] message will be sent.
+
 ### Typesafe Configuration
 
 An alternative configuration approach is to provide a Key and Value deserializer with all of the other consumer properties supplied in a Typesafe configuration file: 
