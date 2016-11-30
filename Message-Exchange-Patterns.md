@@ -137,7 +137,7 @@ Actor's buffer, but no commit to Kafka is made.
 
 ### BackingOff
 
-Is sent to the client when the max.redelivery count is exceeded i.e. the client has failed to confirm delivery of a message and it has been redelivered the maximum number of times.  This hook can be useful for a client to trigger a shutdown or restart of the KafkaConsumerActor as no further progress can be made.
+Is sent to the client when the max.redelivery count is exceeded i.e. the client has failed to confirm delivery of a message and it has been redelivered the maximum number of times.  This hook can be useful for a client to trigger a shutdown or restart of the KafkaConsumerActor in case no further progress can be made.
 
 ```scala
 import cakesolutions.kafka.akka.BackingOff

@@ -32,6 +32,14 @@ def send(record: ProducerRecord[K, V]): Future[RecordMetadata]
 def sendWithCallback(record: ProducerRecord[K, V])(callback: Try[RecordMetadata] => Unit): Unit
 ```
 
+Additionally the KafkaProducerRecord object provides a number of constructors (apply methods) to help creating the ```org.apache.kafka.clients.producer.ProducerRecord``` required for the send method, such as:
+
+```scala
+val record = KafkaProducerRecord("topic1", Some("key"), "value")
+producer.send(record)
+
+```
+
 #### Direct Configuration
 The `cakesolutions.kafka.KafkaProducer.Conf` case class models the configuration required for the KafkaProducer and can be constructed and passed to the
 `cakesolutions.kafka.KafkaProducer` factory method to produce a configured ```KafkaProducer```.  Key and Value Serializers are also required as documented in the Kafka client docs.
