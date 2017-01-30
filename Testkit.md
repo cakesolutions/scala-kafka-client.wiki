@@ -21,8 +21,8 @@ The testkit has a dependency on Kafka, but excludes it's transitive dependency o
 
 * If using SLF4J:
 
-** libraryDependencies += "org.slf4j" % "log4j-over-slf4j" % "1.7.21" % "Test",
+libraryDependencies += "org.slf4j" % "log4j-over-slf4j" % "1.7.21" % "Test",
 
 * If using Log4j:
 
-** libraryDependencies += "log4j" % "log4j" % "1.2.14" % "Test"
+libraryDependencies += "log4j" % "log4j" % "1.2.14" % "Test"
