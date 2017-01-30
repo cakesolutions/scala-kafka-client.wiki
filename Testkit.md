@@ -19,8 +19,10 @@ And add the dependency:
 
 The testkit has a dependency on Kafka, but excludes it's transitive dependency on log4j, the logging library used by Kafka.  To avoid getting a NoClassDefFoundError: org/apache/log4j/Logger, one of the following should be added to the libraryDependencies:
 
-* If using SLF4J
-libraryDependencies += "org.slf4j" % "log4j-over-slf4j" % "1.7.21" % "Test",
+* If using SLF4J:
 
-* If using Log4j
-libraryDependencies += "log4j" % "log4j" % "1.2.14" % "Test"
+** libraryDependencies += "org.slf4j" % "log4j-over-slf4j" % "1.7.21" % "Test",
+
+* If using Log4j:
+
+** libraryDependencies += "log4j" % "log4j" % "1.2.14" % "Test"
