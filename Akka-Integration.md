@@ -15,7 +15,7 @@ And add the dependency:
     libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.9.0.0"
     
     // Latest release for Kafka 0.10.x.x:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.10.2.0"
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "0.10.2.1"
 
 ### Motivation
 [Apache Kafka](http://kafka.apache.org/) is a real-time, fault tolerant and highly scalable message broker/ commit log.  Huge volumes of data can be streamed

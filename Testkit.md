@@ -13,7 +13,7 @@ And add the dependency:
     libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-testkit" % "0.9.0.0"
     
     // Latest release for Kafka 0.10.x.x:
-    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-testkit" % "0.10.2.0"
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-testkit" % "0.10.2.1"
 
 ### Logging dependency
 
