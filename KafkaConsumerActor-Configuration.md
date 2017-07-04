@@ -12,7 +12,15 @@ val consumerConf = KafkaConsumer.Conf(
   valueDeserializer = new StringDeserializer,
   bootstrapServers = "localhost:9092",
   groupId = "group",
-  enableAutoCommit = false
+  enableAutoCommit = false,
+  autoCommitInterval: Int = 1000,
+  sessionTimeoutMs: Int = 10000,
+  maxPartitionFetchBytes: Int = ConsumerConfig.DEFAULT_MAX_PARTITION_FETCH_BYTES,
+  maxPollRecords: Int = 500,
+  maxPollInterval: Int = 300000,
+  maxMetaDataAge : Long = 300000,             
+  autoOffsetReset: OffsetResetStrategy = OffsetResetStrategy.LATEST,
+  isolationLevel: IsolationLevel = IsolationLevel.READ_UNCOMMITTED
 )
 
 // Configuration specific to the Async Consumer Actor
