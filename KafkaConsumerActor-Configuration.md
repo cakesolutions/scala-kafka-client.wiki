@@ -13,12 +13,12 @@ val consumerConf = KafkaConsumer.Conf(
   bootstrapServers = "localhost:9092",
   groupId = "group",
   enableAutoCommit = false,
-  autoCommitInterval: Int = 1000,
-  sessionTimeoutMs: Int = 10000,
-  maxPartitionFetchBytes: Int = ConsumerConfig.DEFAULT_MAX_PARTITION_FETCH_BYTES,
-  maxPollRecords: Int = 500,
-  maxPollInterval: Int = 300000,
-  maxMetaDataAge : Long = 300000,             
+  autoCommitInterval= 1000,
+  sessionTimeoutMs = 10000,
+  maxPartitionFetchBytes = ConsumerConfig.DEFAULT_MAX_PARTITION_FETCH_BYTES,
+  maxPollRecords = 500,
+  maxPollInterval = 300000,
+  maxMetaDataAge  = 300000,
   autoOffsetReset: OffsetResetStrategy = OffsetResetStrategy.LATEST,
   isolationLevel: IsolationLevel = IsolationLevel.READ_UNCOMMITTED
 )
@@ -129,7 +129,7 @@ class ReceiverActor extends Actor {
   def processRecords(records: Seq[(Option[Int], String)]) = { ... }
   
   // Or process the batch of records via the raw kafka client records model
-  def processRecords(records: org.apache.kafka.clients.consumer.ConsumerRecords[String, String]) = { ... }
+  def processRecords(records: org.apache.kafka.clients.consumer.ConsumerRecords[Int, String]) = { ... }
 }
 ```
 
