@@ -19,8 +19,8 @@ val consumerConf = KafkaConsumer.Conf(
   maxPollRecords = 500,
   maxPollInterval = 300000,
   maxMetaDataAge  = 300000,
-  autoOffsetReset: OffsetResetStrategy = OffsetResetStrategy.LATEST,
-  isolationLevel: IsolationLevel = IsolationLevel.READ_UNCOMMITTED
+  autoOffsetReset = OffsetResetStrategy.LATEST,
+  isolationLevel = IsolationLevel.READ_UNCOMMITTED
 )
 
 // Configuration specific to the Async Consumer Actor
