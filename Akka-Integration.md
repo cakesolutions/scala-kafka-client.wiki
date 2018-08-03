@@ -11,6 +11,9 @@ To resolve using sbt, add the following resolver to your build.sbt:
 
 And add the dependency:
 
+	// Latest release for Kafka 2.0.0:
+    libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "2.0.0"
+    
 	// Latest release for Kafka 1.1.1:
     libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-akka" % "1.1.1"
 
