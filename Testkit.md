@@ -8,6 +8,7 @@ To resolve using sbt, add the following resolver to your build.sbt:
     resolvers += Resolver.bintrayRepo("cakesolutions", "maven")
 
 And add the dependency:
+
 	// Latest release for Kafka 2.0.0:
     libraryDependencies += "net.cakesolutions" %% "scala-kafka-client-testkit" % "2.0.0"
     
